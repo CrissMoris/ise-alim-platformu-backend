@@ -1518,51 +1518,6 @@ export class DatabaseService implements OnModuleDestroy {
       const driverLicenseType = data.hasDriverLicense ? data.driverLicenseType || null : null;
       const activelyDriving = data.hasDriverLicense ? data.activelyDriving : false;
 
-      const existingRows = await query<{ id: string }>(
-        'SELECT id FROM "Candidate" WHERE "organizationId"=$1 AND email=$2 AND "deletedAt" IS NULL LIMIT 1',
-        [organizationId, data.email],
-      );
-      const existing = existingRows[0];
-
-      if (existing) {
-        await query(
-          `
-          UPDATE "Candidate" SET
-            "fullName"=$2,
-            phone=COALESCE(NULLIF($3,''), phone),
-            "birthDate"=$4,
-            district=$5,
-            "militaryStatus"=$6,
-            "hasDriverLicense"=$7,
-            "driverLicenseType"=$8,
-            "activelyDriving"=$9,
-            "coverLetter"=COALESCE($10, "coverLetter"),
-            "cvUrl"=COALESCE($11, "cvUrl"),
-            "positionId"=COALESCE($12, "positionId"),
-            linkedin=COALESCE($13, linkedin),
-            source='career_form',
-            "updatedAt"=NOW()
-          WHERE id=$1
-          `,
-          [
-            existing.id,
-            data.fullName,
-            data.phone || '',
-            data.birthDate,
-            data.district,
-            data.militaryStatus,
-            data.hasDriverLicense,
-            driverLicenseType,
-            activelyDriving,
-            data.coverLetter || null,
-            data.cvUrl || null,
-            positionId,
-            data.linkedin || null,
-          ],
-        );
-        return { candidateId: existing.id, updated: true };
-      }
-
       const candidateId = randomUUID();
       await query(
         `
