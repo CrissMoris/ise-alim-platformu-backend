@@ -1487,7 +1487,7 @@ export class DatabaseService implements OnModuleDestroy {
     cvUrl?: string | null;
     birthDate: string;
     district: string;
-    militaryStatus: string;
+    militaryStatus: string | null;
     hasDriverLicense: boolean;
     driverLicenseType?: string | null;
     activelyDriving: boolean;

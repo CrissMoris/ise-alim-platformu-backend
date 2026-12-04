@@ -70,7 +70,7 @@ export class ApplicationsController {
       militaryStatus, hasDriverLicense, activelyDriving, driverLicenseType, linkedin,
     } = body ?? {};
 
-    if (!fullName || !email || !phone || !position || !birthDate || !district || !militaryStatus || !hasDriverLicense) {
+    if (!fullName || !email || !phone || !position || !birthDate || !district || !hasDriverLicense) {
       throw new BadRequestException('Lütfen zorunlu alanları doldurun.');
     }
     const hasLicense = hasDriverLicense === 'Var';
@@ -81,8 +81,8 @@ export class ApplicationsController {
     if (Number.isNaN(birth.getTime())) {
       throw new BadRequestException('Doğum tarihi geçersiz.');
     }
-    const normalizedMilitary = normalizeMilitaryStatus(String(militaryStatus));
-    if (!normalizedMilitary) {
+    const normalizedMilitary = militaryStatus ? normalizeMilitaryStatus(String(militaryStatus)) : null;
+    if (militaryStatus && !normalizedMilitary) {
       throw new BadRequestException('Askerlik durumu geçersiz.');
     }
 
